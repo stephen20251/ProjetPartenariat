@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+/* Palette Bridge, construite autour du bleu principal #8bc5ec. */
+@theme {
+  --font-inter: 'Inter', sans-serif;
+  --color-brand-50: #f2f9fd;
+  --color-brand-100: #e5f3fb;
+  --color-brand-200: #cce7f7;
+  --color-brand-300: #b2dbf3;
+  --color-brand-400: #9ad0ef;
+  --color-brand-500: #8bc5ec;
+  --color-brand-600: #278ecb;
+  --color-brand-700: #1f72a3;
+  --color-brand-800: #1e5c80;
+  --color-brand-900: #194866;
+  --color-brand-950: #102f43;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-family: var(--font-inter);
+  }
+}

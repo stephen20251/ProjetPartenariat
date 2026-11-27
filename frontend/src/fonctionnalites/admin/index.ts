@@ -1,0 +1,6 @@
+export { default as PageTableauDeBordAdmin } from './pages/PageTableauDeBordAdmin'
+export { default as PageGestionAlertes } from './pages/PageGestionAlertes'
+export { default as PageGestionPartenaires } from './pages/PageGestionPartenaires'
+export { default as PageGestionConventions } from './pages/PageGestionConventions'
+export { default as PageGestionProjets } from './pages/PageGestionProjets'
+export { default as PageGestionUtilisateurs } from './pages/PageGestionUtilisateurs'

@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: emit-partenariat
+  # Variables lues depuis backend/.env si le fichier existe (DB_URL, DB_PASSWORD, ...)
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/emit_partenariat}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    # Clé HMAC (>= 32 caractères). À surcharger en production via JWT_SECRET.
+    secret: ${JWT_SECRET:change-me-emit-partenariat-secret-key-at-least-32-chars}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+  cv:
+    dossier: ${CV_DIR:./uploads/cv}
+  contrats:
+    # RG3 : nombre de jours avant la date de fin à partir duquel une alerte est générée
+    alerte-jours: ${CONTRAT_ALERTE_JOURS:30}
+    cron: "0 0 8 * * *"
+  admin:
+    email: ${ADMIN_EMAIL:admin@emit.mg}
+    password: ${ADMIN_PASSWORD:Admin@123}
+  cors:
+    origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:4200,http://localhost:5173}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,15 @@
+# Base PostgreSQL de développement : docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: emit-postgres
+    environment:
+      POSTGRES_DB: emit_partenariat
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"   # 5434 côté machine : 5432 (PostgreSQL local) et 5433 sont déjà pris
+    volumes:
+      - emit-pgdata:/var/lib/postgresql/data
+volumes:
+  emit-pgdata:
